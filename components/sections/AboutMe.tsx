@@ -158,13 +158,15 @@ export default function AboutMe() {
           </p>
           <h2
             id="about-heading"
-            className="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-4xl"
+            className="text-4xl font-semibold tracking-[-0.045em] text-zinc-950 dark:text-white sm:text-5xl"
           >
-            About Me
+            A good interface is only the{" "}
+            <span className="text-zinc-400 dark:text-zinc-500">beginning.</span>
           </h2>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
-            A good interface is only the beginning. I care about the systems,
-            decisions and edge cases that make a product dependable.
+            I started out focused on making designs work in the browser.
+            Building real products taught me to care just as much about the
+            systems, decisions and edge cases that make a product dependable.
           </p>
         </Reveal>
 
@@ -224,16 +226,17 @@ export default function AboutMe() {
 
         {/* Sticky engineering principles */}
         <div className="mt-24 sm:mt-28">
-          <Reveal className="mb-10 max-w-3xl">
-            <p className="mb-3 text-[10px] font-bold tracking-[0.22em] text-emerald-700 dark:text-emerald-400">
-              HOW I THINK
+          <Reveal className="mb-10 max-w-2xl lg:mb-12">
+            <p className="mb-3 flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
+              <span className="h-px w-7 bg-emerald-500" /> PRINCIPLES
             </p>
-            <h3 className="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-              How I approach my work
+            <h3 className="text-3xl font-semibold tracking-[-0.04em] text-zinc-950 dark:text-white sm:text-4xl">
+              How I approach my{" "}
+              <span className="text-zinc-400 dark:text-zinc-500">work.</span>
             </h3>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
               Four principles I return to when building, debugging and improving
-              products. Scroll through them to see how they shape my decisions.
+              products.
             </p>
           </Reveal>
 
