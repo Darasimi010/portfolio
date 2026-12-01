@@ -364,8 +364,7 @@ export default function ResumePage() {
               <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-end">
                 <div>
                   <p className="mb-4 text-[10px] font-bold tracking-[0.2em] text-emerald-300">
-                    OLUWADARASIMI OMOJOLA{" "}
-                    <span className="px-1.5 text-white/25">/</span> RESUME
+                    OLUWADARASIMI OMOJOLA
                   </p>
                   <h2 className="max-w-3xl text-4xl font-semibold tracking-[-0.055em] sm:text-5xl lg:text-[3.5rem]">
                     Frontend Engineer<span className="text-emerald-300">.</span>
