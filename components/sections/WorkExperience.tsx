@@ -19,24 +19,8 @@ type Experience = {
 
 const experiences: Experience[] = [
   {
-    id: "cyclelink",
-    number: "01",
-    company: "CycleLink",
-    role: "Frontend Engineer",
-    dates: "August 2026 — Present",
-    category: "CONTRACT · PRODUCT ENGINEERING",
-    description:
-      "A waste-collection coordination platform connecting households with collectors.",
-    current: true,
-    highlights: [
-      "Integrated household and collector pickup workflows with live REST APIs, replacing mock interactions with backend-driven application state.",
-      "Built and refined role-aware onboarding, dashboards, pickup history and pagination, drop-off availability, and pending-verification flows against documented API contracts.",
-      "Investigated persistence, security and data-consistency issues across browser storage, delegated pickup handling, forms and timestamps using TypeScript, ESLint and OpenAPI tooling.",
-    ],
-  },
-  {
     id: "braandly",
-    number: "02",
+    number: "01",
     company: "Braandly",
     role: "Frontend Developer",
     dates: "September 2025 — Present",
@@ -52,7 +36,7 @@ const experiences: Experience[] = [
   },
   {
     id: "holford-homes",
-    number: "03",
+    number: "02",
     company: "Holford Homes",
     role: "Frontend Engineer",
     dates: "September — December 2025",
@@ -67,7 +51,7 @@ const experiences: Experience[] = [
   },
   {
     id: "tcn",
-    number: "04",
+    number: "03",
     company: "Transmission Company of Nigeria",
     role: "Engineering Intern (SIWES)",
     dates: "July — September 2023 & April — September 2024",
@@ -79,6 +63,20 @@ const experiences: Experience[] = [
       "Monitored national-grid stability and reviewed regional load-allocation data in the Independent System Operations unit.",
       "Testing and calibration of distance protection relays, current transformers and voltage transformers.",
       "Preventive maintenance of 330 kV / 132 kV transformers, switchgear, isolators, battery banks and circuit breakers while observing HSE procedures.",
+    ],
+  },
+  {
+    id: "valora",
+    number: "04",
+    company: "Valora (Celo Ecosystem)",
+    role: "Community Ambassador",
+    dates: "December 2023 — May 2024",
+    category: "REMOTE · WEB3 EDUCATION & COMMUNITY",
+    description:
+      "Technical content creation, community growth, Web3 education.",
+    highlights: [
+      "Researched and published educational content on X about Valora’s product features and the Celo ecosystem, translating technical and cryptocurrency concepts into accessible explanations for new and non-technical audiences.",
+      "Promoted the application through community and personal referral channels, introduced prospective users to the product, and guided newcomers through wallet setup, first transactions and basic security practices.",
     ],
   },
 ];
