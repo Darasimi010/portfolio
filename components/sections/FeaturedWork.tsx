@@ -86,13 +86,13 @@ const otherProjects = [
   },
   {
     number: "05",
-    title: "SaaS Landing Page",
-    type: "RESPONSIVE UI · MOTION",
+    title: "MediaHub",
+    type: "MEDIA DISCOVERY · RESPONSIVE DASHBOARD",
     description:
-      "A modular SaaS marketing page with responsive sections and deliberately restrained animations.",
-    stack: "Next.js · TypeScript · Tailwind CSS · Motion",
-    liveUrl: "https://darasimi-saas-landing-page.vercel.app/",
-    repoUrl: "https://github.com/Darasimi010/saas-product-landing-page",
+      "A unified media discovery platform for exploring videos, books, music, and news, with interactive search, filtering, sorting, and media previews.",
+    stack: "Next.js · React · TypeScript · Tailwind CSS · Radix UI",
+    liveUrl: "https://mediahub-project.vercel.app/",
+    repoUrl: "https://github.com/Darasimi010/MediaHub",
   },
   {
     number: "06",
