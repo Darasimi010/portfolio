@@ -50,9 +50,32 @@ const primaryProjects = [
   },
 ];
 
-const otherProjects = [
+const collaborativeProjects = [
   {
     number: "03",
+    eyebrow: "COLLABORATIVE PROJECT · PRODUCT ENGINEERING",
+    title: "CycleLink",
+    role: "Frontend Engineer",
+    dates: "2026",
+    description:
+      "A waste-collection platform connecting households with collectors through structured pickup and collection workflows.",
+    contribution:
+      "Contributed from the initial development of the product, building its frontend and locally persisted MVP before evolving core application workflows into a backend-integrated, API-driven experience.",
+    highlights: [
+      "Developed large parts of the frontend, implementing core user experiences, role-aware onboarding, dashboards, pickup workflows, pickup history, pagination, area selection, and application state.",
+      "Migrated locally persisted workflows to REST API integration, aligning frontend functionality with documented API contracts.",
+      "Investigated and resolved application persistence, security, and data-consistency issues involving browser storage, delegated pickup handling, form state, and timestamps.",
+      "Contributed to code reviews, TypeScript validation, ESLint setup, and integration debugging to improve frontend reliability, maintainability, and consistency across application workflows.",
+    ],
+    stack: ["TypeScript", "React", "REST APIs", "OpenAPI", "ESLint"],
+    note: "Contributed across the product's frontend development lifecycle, from initial MVP implementation and client-side persistence to backend integration and application refinement.",
+    liveUrl: "https://cyclelink.vercel.app",
+  },
+];
+
+const otherProjects = [
+  {
+    number: "04",
     title: "IP Address Tracker",
     type: "API INTEGRATION · MAPS",
     description:
@@ -62,7 +85,7 @@ const otherProjects = [
     repoUrl: "https://github.com/Darasimi010/IP-Address-Tracker",
   },
   {
-    number: "04",
+    number: "05",
     title: "SaaS Landing Page",
     type: "RESPONSIVE UI · MOTION",
     description:
@@ -72,7 +95,7 @@ const otherProjects = [
     repoUrl: "https://github.com/Darasimi010/saas-product-landing-page",
   },
   {
-    number: "05",
+    number: "06",
     title: "Spotify Player Concept",
     type: "INTERACTIVE UI · STATE",
     description:
@@ -102,16 +125,18 @@ function ProjectLinks({
         Live project
         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
       </a>
-      <a
-        href={repoUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-current/65 transition-colors hover:text-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4"
-      >
-        <Github className="h-4 w-4" aria-hidden="true" />
-        Source code
-        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-      </a>
+      {repoUrl && (
+        <a
+          href={repoUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-current/65 transition-colors hover:text-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4"
+        >
+          <Github className="h-4 w-4" aria-hidden="true" />
+          Source code
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      )}
     </div>
   );
 }
@@ -398,6 +423,83 @@ export default function FeaturedWork() {
               <ZenithPreview />
             </div>
           </motion.article>
+
+          {collaborativeProjects.map((project) => (
+            <motion.article
+              key={project.number}
+              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.16 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="rounded-[1.75rem] border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-9 lg:p-10"
+            >
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="flex items-center gap-2 text-[10px] font-bold tracking-[0.18em] text-emerald-700 dark:text-emerald-400">
+                  <span>{project.number}</span>
+                  <span className="h-px w-5 bg-emerald-500/50" />
+                  {project.eyebrow}
+                </p>
+                <span className="inline-flex w-fit items-center rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-400">
+                  {project.role} · {project.dates}
+                </span>
+              </div>
+
+              <h3 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-zinc-950 dark:text-white">
+                {project.title}
+              </h3>
+
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400 sm:text-base sm:leading-7">
+                {project.description}
+              </p>
+
+              <div className="mt-6 border-l border-emerald-500/50 pl-4">
+                <p className="text-[10px] font-bold tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
+                  MY CONTRIBUTION
+                </p>
+                <p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-700 dark:text-zinc-300">
+                  {project.contribution}
+                </p>
+              </div>
+
+              <ul className="mt-6 grid gap-3 md:grid-cols-2">
+                {project.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="flex items-start gap-2.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400"
+                  >
+                    <Check
+                      className="mt-1 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400"
+                      aria-hidden="true"
+                    />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full bg-zinc-100 px-3 py-1.5 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-7 text-zinc-900 dark:text-white">
+                <ProjectLinks liveUrl={project.liveUrl} repoUrl="" />
+              </div>
+
+              <p className="mt-5 max-w-xl text-[11px] leading-5 text-zinc-400 dark:text-zinc-500">
+                {project.note}
+              </p>
+            </motion.article>
+          ))}
         </div>
 
         <div className="mt-16 sm:mt-20">
@@ -411,6 +513,7 @@ export default function FeaturedWork() {
               </h3>
             </div>
             <span className="pb-1 text-xs text-zinc-400">03—05</span>
+            <span className="pb-1 text-xs text-zinc-400">04—06</span>
           </div>
 
           <div className="grid gap-3 md:grid-cols-3">
