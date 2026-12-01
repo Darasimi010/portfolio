@@ -26,27 +26,27 @@ const primaryProjects = [
   },
   {
     number: "02",
-    eyebrow: "FEATURED PROJECT · DATA-RICH DASHBOARD",
-    title: "Zenith Lead CRM",
+    eyebrow: "FEATURED PROJECT · PRODUCT ENGINEERING",
+    title: "Northstar CRM",
     description:
-      "A lead-management and analytics dashboard concept for a fictional real-estate agency.",
+      "A modern CRM platform for real-estate teams to manage leads, track sales opportunities, coordinate tasks, and monitor business performance.",
+
     contribution:
-      "Kept the data grid, summary cards and three charts in sync by deriving them from one filtered lead dataset.",
+      "Designed and built the complete application from scratch, including its marketing website, demo authentication, CRM workflows, and analytics dashboard.",
+
     highlights: [
-      "Shared search and filters across the dashboard",
-      "CSV export of the current filtered view",
-      "Sorting, pagination and loading/error states",
+      "Lead management with search, filtering, bulk actions, and CSV export",
+      "Interactive drag-and-drop sales pipeline",
+      "Task management and browser-based data persistence",
+      "Revenue trends, pipeline analytics, and agent performance reports",
     ],
-    stack: [
-      "React",
-      "TypeScript",
-      "MUI X DataGrid",
-      "Recharts",
-      "TanStack Query",
-    ],
-    note: "Lead CRM prototype built with 60 mock leads; bulk actions are demonstrative and are not persisted to a backend.",
-    liveUrl: "https://zenith-lead-dashboard.vercel.app",
-    repoUrl: "https://github.com/Darasimi010/zenith-lead-dashboard",
+
+    stack: ["React", "TypeScript", "Vite", "Ant Design", "Recharts", "CSS"],
+
+    note: "Frontend-only product demo with simulated authentication and localStorage persistence.",
+
+    liveUrl: "https://northstar-crmm.vercel.app",
+    repoUrl: "https://github.com/Darasimi010/northstar-crm",
   },
 ];
 
@@ -193,7 +193,7 @@ function MarketDashPreview() {
   );
 }
 
-function ZenithPreview() {
+function NorthstarCRMPreview() {
   return (
     <div
       aria-hidden="true"
@@ -202,40 +202,20 @@ function ZenithPreview() {
       <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
         <div>
           <p className="text-xs font-bold tracking-wide text-zinc-800 dark:text-zinc-100">
-            ZENITH OVERVIEW
+            NORTHSTAR CRM OVERVIEW
           </p>
         </div>
         <span className="rounded-lg border border-zinc-200 px-2 py-1 dark:border-zinc-700">
           <p className="mt-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-            Lead pipeline
+            CRM
           </p>
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 py-3">
-        {[
-          ["RECORDS", "60"],
-          ["VIEW", "Filtered"],
-          ["REPORT", "Ready"],
-        ].map(([label, value]) => (
-          <div
-            key={label}
-            className="rounded-lg bg-zinc-50 p-2 dark:bg-zinc-800/70"
-          >
-            <p className="text-[8px] font-semibold tracking-[0.1em] text-zinc-400">
-              {label}
-            </p>
-            <p className="mt-1 text-xs font-semibold text-zinc-800 dark:text-zinc-100">
-              {value}
-            </p>
-          </div>
-        ))}
-      </div>
-
       <div className="overflow-hidden rounded-lg border border-zinc-100 dark:border-zinc-800">
         <Image
-          src="/projects/zenith-lead-CRM.png"
-          alt="Image of zenith lead CRM dashboard"
+          src="/projects/northstar-crm-landing-page.png"
+          alt="Image of northstar CRM Landing page"
           width={1280}
           height={969}
         />
@@ -420,7 +400,7 @@ export default function FeaturedWork() {
               </p>
             </div>
             <div className="flex items-center bg-zinc-50 p-5 dark:bg-zinc-950/50 sm:p-8 lg:p-10">
-              <ZenithPreview />
+              <NorthstarCRMPreview />
             </div>
           </motion.article>
 
@@ -512,7 +492,6 @@ export default function FeaturedWork() {
                 More projects
               </h3>
             </div>
-            <span className="pb-1 text-xs text-zinc-400">03—05</span>
             <span className="pb-1 text-xs text-zinc-400">04—06</span>
           </div>
 
