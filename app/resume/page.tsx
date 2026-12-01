@@ -32,24 +32,8 @@ type Experience = {
 
 const experiences: Experience[] = [
   {
-    id: "cyclelink",
-    number: "01",
-    company: "CycleLink",
-    role: "Frontend Engineer",
-    dates: "August 2026 — Present",
-    category: "CONTRACT · PRODUCT ENGINEERING",
-    description:
-      "A waste-collection coordination platform connecting households with collectors.",
-    current: true,
-    bullets: [
-      "Integrated household and collector pickup workflows with live REST APIs, replacing mock data and simulated interactions with backend-driven application state.",
-      "Improved role-aware onboarding and dashboard access, pickup history and pagination, drop-off availability, and pending-verification workflows while aligning frontend behavior with documented API contracts.",
-      "Investigated data-persistence and security issues involving browser storage, delegated pickup-handler persistence, API-driven forms and timestamps; used TypeScript, ESLint and OpenAPI tooling to support debugging and validation.",
-    ],
-  },
-  {
     id: "braandly",
-    number: "02",
+    number: "01",
     company: "Braandly",
     role: "Frontend Developer",
     dates: "September 2025 — Present",
@@ -65,7 +49,7 @@ const experiences: Experience[] = [
   },
   {
     id: "holford-homes",
-    number: "03",
+    number: "02",
     company: "Holford Homes",
     role: "Frontend Engineer",
     dates: "September 2025 — December 2025",
@@ -80,7 +64,7 @@ const experiences: Experience[] = [
   },
   {
     id: "tcn",
-    number: "04",
+    number: "03",
     company: "Transmission Company of Nigeria (TCN)",
     role: "Engineering Intern (SIWES)",
     dates: "July — September 2023 · April — September 2024",
@@ -92,6 +76,49 @@ const experiences: Experience[] = [
       "Monitored national-grid stability and reviewed regional load-allocation data in the Independent System Operations (ISO) unit.",
       "Assisted senior engineers with testing and calibration of distance protection relays, current transformers and voltage transformers in the Protection, Control & Metering department.",
       "Participated in preventive maintenance of 330 kV / 132 kV switchgear, isolators, battery banks and high-voltage circuit breakers while observing HSE procedures.",
+    ],
+  },
+  {
+    id: "valora",
+    number: "04",
+    company: "Valora (Celo Ecosystem)",
+    role: "Community Ambassador",
+    dates: "December 2023 — May 2024",
+    category: "REMOTE · WEB3 EDUCATION & COMMUNITY",
+    description:
+      "Technical content creation, community growth, Web3 education.",
+    bullets: [
+      "Researched and published educational content on X about Valora’s product features and the Celo ecosystem, translating technical and cryptocurrency concepts into accessible explanations for new and non-technical audiences.",
+      "Promoted the application through community and personal referral channels, introduced prospective users to the product, and guided newcomers through wallet setup, first transactions and basic security practices.",
+    ],
+  },
+];
+
+type CollaborativeProject = {
+  id: string;
+  number: string;
+  name: string;
+  year: string;
+  category: string;
+  description: string;
+  bullets: string[];
+  current?: boolean;
+};
+
+const collaborativeProjects: CollaborativeProject[] = [
+  {
+    id: "cyclelink",
+    number: "01",
+    name: "CycleLink",
+    year: "2026",
+    category: "FRONTEND ENGINEER · PRODUCT ENGINEERING",
+    description:
+      "A waste-collection coordination platform connecting households with collectors.",
+    current: true,
+    bullets: [
+      "Integrated household and collector pickup workflows with live REST APIs, replacing mock data and simulated interactions with backend-driven application state.",
+      "Improved role-aware onboarding and dashboard access, pickup history and pagination, drop-off availability, and pending-verification workflows while aligning frontend behavior with documented API contracts.",
+      "Investigated data-persistence and security issues involving browser storage, delegated pickup-handler persistence, API-driven forms and timestamps; used TypeScript, ESLint and OpenAPI tooling to support debugging and validation.",
     ],
   },
 ];
@@ -125,8 +152,7 @@ const skillGroups = [
 const education = {
   institution: "Obafemi Awolowo University (OAU)",
   qualification: "B.Sc. in Electronic and Electrical Engineering",
-  location: "Nigeria",
-  year: "2026",
+  year: "2025",
   coursework: [
     "Computer Programming",
     "Telecommunications",
@@ -135,7 +161,7 @@ const education = {
     "Power Systems Engineering",
   ],
   project: {
-    title: "Energy-Efficient Resource Allocation for 5G MEC",
+    title: "Energy-Efficient Resource Allocation for 5G Mobile Edge Computing",
     stack: "Python · CVXPY · MATLAB · Mathematical Optimization",
     bullets: [
       "Formulated convex optimization models for 5G Mobile Edge Computing networks to minimize computational latency and device energy consumption while maximizing throughput.",
@@ -146,9 +172,9 @@ const education = {
 
 const certifications = [
   {
-    name: "Cisco Certified Network Associate (CCNA)",
+    name: "Huawei Certified ICT Associate (HCIA-Datacom)",
     detail:
-      "Enterprise routing and switching (OSPF, RIP), subnetting, Ethernet technologies, WLAN basics and network automation.",
+      "Data communications, IP networking, routing and switching, IPv4/IPv6 addressing, VLANs, OSPF and network troubleshooting.",
     status: "ONGOING",
   },
   {
@@ -173,9 +199,15 @@ const plainResume = [
     ...experience.bullets.map((bullet) => `• ${bullet}`),
     "",
   ]),
+  "COLLABORATIVE PROJECTS",
+  ...collaborativeProjects.flatMap((project) => [
+    `${project.name} — ${project.year}`,
+    `${project.category}`,
+    ...project.bullets.map((bullet) => `• ${bullet}`),
+    "",
+  ]),
   "EDUCATION",
-  `${education.institution} — ${education.qualification}`,
-  `${education.location} | ${education.year}`,
+  `${education.institution} — ${education.qualification} | ${education.year}`,
   `Relevant coursework: ${education.coursework.join(", ")}`,
   "",
   `Graduate project: ${education.project.title}`,
@@ -475,6 +507,91 @@ export default function ResumePage() {
                     ))}
                   </div>
                 </section>
+
+                <section
+                  aria-labelledby="resume-projects-heading"
+                  className="mt-10 border-t border-zinc-200 pt-8 dark:border-zinc-800"
+                >
+                  <div className="mb-7 flex items-end justify-between gap-4 border-b border-zinc-200 pb-4 dark:border-zinc-800">
+                    <div>
+                      <p className="text-[9px] font-bold tracking-[0.18em] text-emerald-700 dark:text-emerald-400">
+                        SELECTED COLLABORATIONS
+                      </p>
+                      <h3
+                        id="resume-projects-heading"
+                        className="mt-1.5 text-2xl font-semibold tracking-[-0.04em] text-zinc-950 dark:text-white"
+                      >
+                        Collaborative project
+                      </h3>
+                    </div>
+                    {/* <span className="pb-1 text-[10px] font-medium tabular-nums text-zinc-400">
+                      2026
+                    </span> */}
+                  </div>
+
+                  <div className="space-y-8">
+                    {collaborativeProjects.map((project, index) => (
+                      <motion.section
+                        key={project.id}
+                        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                        whileInView={
+                          reduceMotion ? undefined : { opacity: 1, y: 0 }
+                        }
+                        viewport={{ once: true, amount: 0.12 }}
+                        transition={{
+                          duration: 0.45,
+                          delay: Math.min(index, 3) * 0.045,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="relative"
+                      >
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                          <div className="min-w-0">
+                            <div className="mb-2 flex flex-wrap items-center gap-2 text-[9px] font-bold tracking-[0.15em] text-emerald-700 dark:text-emerald-400">
+                              <span>{project.number}</span>
+                              <span
+                                className="h-px w-4 bg-emerald-500/50"
+                                aria-hidden="true"
+                              />
+                              <span>{project.category}</span>
+                              {project.current && (
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[8px] tracking-[0.1em] text-emerald-800 dark:border-emerald-900/70 dark:bg-emerald-950/50 dark:text-emerald-300">
+                                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                  CURRENT
+                                </span>
+                              )}
+                            </div>
+                            <h4 className="text-lg font-semibold tracking-[-0.03em] text-zinc-950 dark:text-white sm:text-xl">
+                              {project.name}
+                            </h4>
+                            <p className="mt-2 max-w-2xl text-xs leading-5 text-zinc-500 dark:text-zinc-400">
+                              {project.description}
+                            </p>
+                          </div>
+
+                          <span className="inline-flex w-fit shrink-0 items-center rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-[10px] font-medium leading-4 text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
+                            {project.year}
+                          </span>
+                        </div>
+
+                        <ul className="mt-4 space-y-2.5">
+                          {project.bullets.map((bullet) => (
+                            <li
+                              key={bullet}
+                              className="flex items-start gap-2.5 text-xs leading-[1.65] text-zinc-600 dark:text-zinc-300 sm:text-[13px]"
+                            >
+                              <Check
+                                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-400"
+                                aria-hidden="true"
+                              />
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </motion.section>
+                    ))}
+                  </div>
+                </section>
               </div>
 
               <aside className="min-w-0">
@@ -492,8 +609,7 @@ export default function ResumePage() {
                     Technical strengths
                   </h3>
                   <p className="mt-2 text-xs leading-5 text-zinc-500 dark:text-zinc-400">
-                    Tools and practices used across the products and workflows
-                    above.
+                    Tools and practices used across my products and workflows.
                   </p>
 
                   <div className="mt-6 space-y-5">
@@ -518,7 +634,7 @@ export default function ResumePage() {
 
                   <div className="mt-8 rounded-2xl bg-[#0d1711] p-5 text-white print:break-inside-avoid">
                     <p className="text-[9px] font-bold tracking-[0.17em] text-emerald-300">
-                      APPROACH
+                      MY APPROACH
                     </p>
                     <p className="mt-3 text-sm leading-6 text-white/75">
                       Understand the system, find the underlying problem, and
@@ -547,7 +663,7 @@ export default function ResumePage() {
                   </h3>
                 </div>
                 <span className="text-[10px] font-medium text-zinc-400">
-                  Engineering · Networks · Computing
+                  Engineering · Networking · Computing
                 </span>
               </div>
 
@@ -567,7 +683,7 @@ export default function ResumePage() {
                         </p>
                       </div>
                       <span className="inline-flex w-fit shrink-0 items-center rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-[10px] font-medium text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
-                        {education.location} · {education.year}
+                        {education.year}
                       </span>
                     </div>
 
@@ -619,7 +735,7 @@ export default function ResumePage() {
 
                 <div className="min-w-0 border-t border-zinc-200 pt-6 dark:border-zinc-800 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
                   <p className="text-[9px] font-bold tracking-[0.18em] text-emerald-700 dark:text-emerald-400">
-                    CONTINUING DEVELOPMENT
+                    PERSONAL DEVELOPMENT
                   </p>
                   <h4 className="mt-1.5 text-lg font-semibold tracking-[-0.03em] text-zinc-950 dark:text-white">
                     Certifications
