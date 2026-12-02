@@ -2,14 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Braces,
-  Database,
-  Layers3,
-  Server,
-} from "lucide-react";
+import { ArrowUpRight, Braces, Database, Layers3, Server } from "lucide-react";
 
 type Principle = {
   number: string;
