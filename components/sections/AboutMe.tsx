@@ -174,8 +174,8 @@ export default function AboutMe() {
             id="about-heading"
             className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-slate-950 dark:text-white sm:text-5xl lg:text-[3.8rem]"
           >
-            I care about the interface — and{" "}
-            <span className="text-emerald-700 dark:text-emerald-400">
+            I care about the interface and{" "}
+            <span className="text-zinc-400 dark:text-zinc-500">
               what makes it work.
             </span>
           </h2>
@@ -205,22 +205,23 @@ export default function AboutMe() {
                 <p>
                   I used to think frontend development was mainly about taking a
                   design from Figma and recreating it with React, CSS and a
-                  little logic. The designer defined the experience; my job was
-                  to make the browser match it.
+                  little logic. The designer defined the experience, and my job
+                  was to make the browser match it.
                 </p>
                 <p>
                   Working on real products changed that. A design shows what
                   should happen, but engineering has to make it work when the
-                  network is slow, an API responds unexpectedly, a user
+                  network is slow, or an API responds unexpectedly, or a user
                   refreshes mid-task, or data changes in one part of an
                   application but not another.
                 </p>
                 <p>
                   Those situations drew me toward the systems beneath the
-                  interface: state, APIs, data integrity, failure handling and
-                  the boundary between client and server. I enjoy collaborating
-                  with designers on the intended experience and with backend
-                  engineers on contracts, data structures and edge cases.
+                  interface: the state, APIs, data integrity, failure handling
+                  and the boundary between client and server. I enjoy
+                  collaborating with designers on the intended experience and
+                  with backend engineers on contracts, data structures and edge
+                  cases.
                 </p>
                 <p>
                   My background is in Electronic and Electrical Engineering.
