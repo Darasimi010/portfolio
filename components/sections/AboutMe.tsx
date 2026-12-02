@@ -22,59 +22,40 @@ type Principle = {
 const principles: Principle[] = [
   {
     number: "01",
-    title: "Understand before changing",
+    title: "Diagnose before you change",
     summary:
-      "I trace event flows and inspect state changes before choosing a fix. I want to solve the cause, not cover the symptom with another workaround.",
+      "I start by understanding the flow of events, state and ownership across a feature. I would rather trace a defect to its cause than add a workaround that only hides the symptom.",
     context: "BRAANDLY",
     proof:
-      "Traced a filter-tray bug to the interaction between its outside-click listener and trigger element, rather than masking it with an arbitrary delay.",
+      "Traced a filter-tray bug to the interaction between its outside-click listener and trigger element, instead of masking the issue with an arbitrary delay.",
   },
   {
     number: "02",
-    title: "Respect system boundaries",
+    title: "Keep state honest and recoverable",
     summary:
-      "I think carefully about what belongs in the browser and what should stay on the server, especially when handling credentials, sensitive data and API integrations.",
-    context: "HOLFORD HOMES",
+      "A responsive interface should reflect what the system can actually confirm. Optimistic updates need a recovery path, and loading and error states deserve as much care as success states.",
+    context: "BRAANDLY",
     proof:
-      "Used Next.js route handlers to keep upstream API credentials server-side and normalize booking times across browser-local and UTC representations.",
+      "Implemented optimistic task-priority updates across three TanStack Query cache scopes, with rollback when a mutation failed.",
   },
   {
     number: "03",
-    title: "Make interfaces responsive, but truthful",
+    title: "Respect boundaries and sources of truth",
     summary:
-      "An interface should feel immediate without pretending an operation succeeded. Clear failure states and reliable recovery are part of a good experience.",
-    context: "BRAANDLY",
+      "I pay attention to where data belongs, which layer owns it and how sensitive values move. Frontend state should follow backend contracts rather than become a competing source of truth.",
+    context: "HOLFORD HOMES · CYCLELINK",
     proof:
-      "Coordinated optimistic task-priority updates across three TanStack Query cache scopes, with rollback when a mutation failed.",
+      "Used Next.js route handlers to keep upstream credentials server-side at Holford Homes, and worked on moving CycleLink workflows away from unsafe browser-held state toward backend-driven flows.",
   },
   {
     number: "04",
-    title: "Work with the source of truth",
+    title: "Own the workflow, not just the screen",
     summary:
-      "I pay attention to API contracts, authoritative server state and authentication boundaries so the interface reflects what the system actually knows.",
+      "I think beyond the visible interaction: who can use it, where its data comes from, what happens when it fails and how someone recovers. That means understanding the product flow and working across design and backend boundaries.",
     context: "CYCLELINK",
     proof:
-      "Helped build a substantial part of the original locally persisted MVP, then worked on moving pickup and onboarding workflows toward backend-driven state.",
+      "Contributed to a substantial part of CycleLink's original locally persisted MVP, then helped move pickup and onboarding journeys toward backend-driven workflows.",
   },
-];
-
-const coreStack = [
-  "TypeScript",
-  "JavaScript",
-  "React",
-  "Next.js",
-  "Tailwind CSS",
-  "TanStack Query",
-  "Zustand",
-  "REST APIs",
-  "OpenAPI",
-];
-
-const exploringStack = [
-  "Go",
-  "PostgreSQL",
-  "Backend engineering",
-  "Systems engineering",
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -211,9 +192,8 @@ export default function AboutMe() {
             <article className="h-full rounded-[1.75rem] border border-slate-200/90 bg-white p-6 shadow-sm shadow-slate-950/[0.025] dark:border-slate-800 dark:bg-slate-900/80 sm:p-8 lg:p-9">
               <div className="mb-7 flex items-center justify-between gap-4">
                 <div>
-                  <SectionEyebrow>MY PATH</SectionEyebrow>
                   <h3 className="text-xl font-semibold tracking-[-0.035em] text-slate-950 dark:text-white sm:text-2xl">
-                    From implementing screens to understanding systems.
+                    Learning to look beyond the interface.
                   </h3>
                 </div>
                 <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/45 dark:text-emerald-300 sm:flex">
@@ -269,13 +249,6 @@ export default function AboutMe() {
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(120,220,145,0.17),transparent_52%)]"
               />
               <div className="relative flex h-full flex-col">
-                <p className="mb-3 flex items-center gap-2 text-[10px] font-bold tracking-[0.22em] text-emerald-300">
-                  <span
-                    aria-hidden="true"
-                    className="h-px w-7 bg-emerald-400"
-                  />
-                  HOW I SEE THE WORK
-                </p>
                 <h3 className="max-w-sm text-2xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-3xl">
                   The experience is connected to everything behind it.
                 </h3>
@@ -286,7 +259,7 @@ export default function AboutMe() {
 
                 <div
                   className="my-8 grid grid-cols-3 gap-2"
-                  aria-label="How an application fits together"
+                  aria-label="The parts of a product I think about together"
                 >
                   <div className="rounded-xl border border-white/10 bg-white/[0.045] p-3">
                     <Braces
@@ -322,37 +295,15 @@ export default function AboutMe() {
                   </div>
                 </div>
 
-                <div className="mt-auto space-y-6">
-                  <div>
-                    <p className="mb-3 text-[10px] font-bold tracking-[0.18em] text-emerald-300/80">
-                      CURRENT TOOLKIT
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {coreStack.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-white/10 bg-white/[0.055] px-3 py-1.5 text-[11px] font-medium text-white/75"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="border-t border-white/10 pt-5">
-                    <p className="mb-3 text-[10px] font-bold tracking-[0.18em] text-emerald-300/80">
-                      CURRENTLY EXPLORING
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {exploringStack.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-1.5 text-[11px] font-medium text-emerald-100/80"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                <div className="mt-auto border-t border-white/10 pt-5">
+                  <p className="text-[10px] font-bold tracking-[0.18em] text-emerald-300/80">
+                    THE WAY I THINK
+                  </p>
+                  <p className="mt-3 max-w-md text-sm leading-7 text-white/70">
+                    A feature is more than the screen a person sees. I care
+                    about the decisions, data and failure paths that make the
+                    whole experience dependable.
+                  </p>
                 </div>
               </div>
             </aside>
@@ -366,21 +317,14 @@ export default function AboutMe() {
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <h3 className="text-3xl font-semibold tracking-[-0.045em] text-slate-950 dark:text-white sm:text-4xl">
-                  Principles that shape my engineering.
+                  How I think through the work.
                 </h3>
                 <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-400 sm:text-base">
-                  The habits I bring to building, debugging and improving
-                  products — grounded in problems I&apos;ve worked through with
-                  real teams.
+                  Four convictions that guide how I investigate problems, handle
+                  state, work across system boundaries and take responsibility
+                  for product flows.
                 </p>
               </div>
-              <span className="hidden shrink-0 items-center gap-2 pb-1 text-xs font-medium text-slate-400 dark:text-slate-500 sm:inline-flex">
-                04 PRINCIPLES{" "}
-                <ArrowDownRight
-                  className="h-4 w-4 text-emerald-500"
-                  aria-hidden="true"
-                />
-              </span>
             </div>
           </Reveal>
 
