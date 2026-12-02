@@ -11,11 +11,14 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 const stack = [
   "TypeScript",
+  "JavaScript",
   "React",
   "Next.js",
   "Tailwind CSS",
   "TanStack Query",
+  "Zustand",
   "REST APIs",
+  "OpenAPI",
   "Serwist",
 ];
 
