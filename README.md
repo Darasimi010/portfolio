@@ -1,6 +1,6 @@
-# Oluwadarasimi Omojola - Portfolio
+# Oluwadarasimi Omojola — Portfolio
 
-A modern, responsive portfolio website showcasing my work as a Frontend Developer. Built with Next.js 16, React 19, and styled with Tailwind CSS featuring beautiful glassmorphism effects and smooth animations.
+A responsive personal portfolio and printable resume for my work across software engineering and product development. The site is built with Next.js App Router, React, TypeScript, Tailwind CSS and Motion.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.0.3-black?style=flat-square&logo=next.js)
 ![React](https://img.shields.io/badge/React-19.2.0-61DAFB?style=flat-square&logo=react)
@@ -9,87 +9,78 @@ A modern, responsive portfolio website showcasing my work as a Frontend Develope
 
 ## Features
 
-- **Modern UI Design** - Glassmorphism effects, gradient backgrounds, and floating animations
-- **Responsive Layout** - Looks great on all devices from mobile to desktop
-- **Smooth Animations** - Powered by Motion (Framer Motion) for fluid transitions
-- **Contact Form** - Integrated with EmailJS for direct email functionality
-- **Project Showcase** - Display featured projects with live demo and GitHub links
-- **Skills Section** - Visual representation of technical skills
-- **Experience Timeline** - Professional experience display
-- **SEO Optimized** - Built with Next.js for optimal search engine visibility
+- **Responsive portfolio** with About, Featured Work, Experience and Contact sections.
+- **Project previews** for selected product work, with links to project code and live demos where available.
+- **Shared experience data** powering both the homepage timeline and resume, reducing duplicated content and keeping career details consistent.
+- **Light, dark and system theme modes**, including a pre-paint theme preference script to avoid a flash of the wrong theme.
+- **Accessible motion and navigation**, including reduced-motion support, keyboard-operable mobile navigation, visible focus states and skip links.
+- **Printable resume** with copy-to-clipboard and print / save-as-PDF actions.
+- **Optional EmailJS contact form** with an email fallback when credentials are not configured or a message cannot be sent.
+- **Lazy-loaded Block Breaker mini-game**, so the game code is not part of the initial page load.
+- **Page-specific metadata** and canonical URLs for the home and resume pages.
 
-## Tech Stack
+## Tech stack
 
-| Category        | Technology              |
-| --------------- | ----------------------- |
-| Framework       | Next.js 16 (App Router) |
-| Language        | TypeScript              |
-| Styling         | Tailwind CSS 4          |
-| Animations      | Motion (Framer Motion)  |
-| Email Service   | EmailJS                 |
-| Package Manager | npm                     |
+| Category     | Technology                     |
+| ------------ | ------------------------------ |
+| Framework    | Next.js 16 (App Router)        |
+| UI           | React 19                       |
+| Language     | TypeScript                     |
+| Styling      | Tailwind CSS 4                 |
+| Animation    | Motion                         |
+| Icons        | Lucide React                   |
+| Contact form | EmailJS Browser SDK (optional) |
 
-## Project Structure
+## Project structure
 
-```
-portfolio/
-├── app/
-│   ├── globals.css          # Global styles, variables, and theme definitions
-│   ├── layout.tsx           # Root layout with ThemeProvider and metadata
-│   ├── page.tsx             # Home page assembling all primary sections
-│   └── resume/page.tsx      # Interactive and printable resume page
-│
-├── components/
-│   ├── layouts/
-│   │   ├── Navbar.tsx       # Navigation bar with responsive drawer and theme toggle
-│   │   └── Footer.tsx       # Footer with back-to-top and social links
-│   ├── sections/
-│   │   ├── Hero.tsx         # Hero section and engineering snapshot
-│   │   ├── AboutMe.tsx      # Engineering principles and methodology
-│   │   ├── FeaturedWork.tsx # Featured project showpieces and prototypes
-│   │   ├── WorkExperience.tsx # Professional engineering background
-│   │   └── ContactSection.tsx # Contact form and direct communication channels
-│   ├── theme/
-│   │   ├── ThemeProvider.tsx # Client theme context provider (system/light/dark)
-│   │   └── ThemeToggle.tsx   # Header toggle button for theme switching
-│   └── ui/
-│       └── Icons.tsx        # Brand SVG icons (Github, Linkedin)
-├── public/
-│   └── projects/        # Static assets
-└── package.json
+```text
+app/
+  globals.css             # Global tokens, theme styles and accessibility utilities
+  layout.tsx              # Root layout, theme bootstrap and site metadata
+  page.tsx                # Homepage composition
+  resume/
+    layout.tsx            # Resume-specific metadata and canonical URL
+    page.tsx              # Interactive and printable resume
+components/
+  layouts/                # Navbar and footer
+  sections/               # Hero, About, Featured Work, Experience and Contact
+  theme/                  # Theme provider and toggle
+  ui/                     # Shared UI, reusable reveal and arcade game
+data/
+  experience.ts           # Shared source of career timeline content
+lib/
+  site.ts                 # Site identity, navigation and social links
+public/
+  projects/               # Project preview assets
 ```
 
-## Getting Started
+## Requirements
 
-### Prerequisites
+- Node.js **20.9 or later** (required by Next.js 16)
+- npm
 
-- Node.js 18.17 or later
-- npm or yarn
+## Getting started
 
-### Installation
-
-1. **Clone the repository**
+1. Clone the repository and enter the project folder:
 
    ```bash
    git clone https://github.com/Darasimi010/portfolio.git
    cd portfolio
    ```
 
-2. **Install dependencies**
+2. Install dependencies:
 
    ```bash
-   npm install
+   npm ci
    ```
 
-3. **Set up environment variables**
-
-   Copy the example environment file:
+3. Copy the example environment file:
 
    ```bash
-   cp env.example .env
+   cp env.example .env.local
    ```
 
-   Then fill in your EmailJS credentials:
+4. Add the EmailJS values to `.env.local` if you want the contact form to send directly through EmailJS:
 
    ```env
    NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
@@ -97,45 +88,32 @@ portfolio/
    NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
    ```
 
-   > Get your credentials from [EmailJS Dashboard](https://dashboard.emailjs.com/)
+   The contact section still provides a direct email fallback when these values are absent. EmailJS credentials can be obtained from the [EmailJS dashboard](https://dashboard.emailjs.com/).
 
-4. **Run the development server**
+5. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-5. **Open your browser**
+6. Open [http://localhost:3000](http://localhost:3000).
 
-   Navigate to [http://localhost:3000](http://localhost:3000)
+## Available scripts
 
-## Available Scripts
-
-| Command         | Description              |
-| --------------- | ------------------------ |
-| `npm run dev`   | Start development server |
-| `npm run build` | Build for production     |
-| `npm run start` | Start production server  |
-| `npm run lint`  | Run ESLint               |
+| Command             | Description                           |
+| ------------------- | ------------------------------------- |
+| `npm run dev`       | Start the development server          |
+| `npm run build`     | Create a production build             |
+| `npm run start`     | Start the production server           |
+| `npm run lint`      | Run ESLint                            |
+| `npm run typecheck` | Run TypeScript without emitting files |
 
 ## Deployment
 
-This project is optimized for deployment on [Vercel](https://vercel.com/):
-
-1. Push your code to GitHub
-2. Import the repository on Vercel
-3. Add your environment variables
-4. Deploy!
+The site is ready for deployment on [Vercel](https://vercel.com/). Import the Git repository, set the EmailJS environment variables when needed, and deploy.
 
 ## Contact
 
-- **Email**: omojoladarasimi9@gmail.com
-- **GitHub**: [@Darasimi010](https://github.com/Darasimi010)
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-Built with care by Oluwadarasimi Omojola
+- Email: [omojoladarasimi9@gmail.com](mailto:omojoladarasimi9@gmail.com)
+- GitHub: [@Darasimi010](https://github.com/Darasimi010)
+- LinkedIn: [Oluwadarasimi Omojola](https://linkedin.com/in/darasimi-omojola)
