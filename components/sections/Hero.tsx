@@ -6,7 +6,12 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Link from "next/link";
-import { MotionConfig, motion, useMotionValue } from "motion/react";
+import {
+  MotionConfig,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+} from "motion/react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 const stack = [
@@ -39,6 +44,7 @@ type CursorPosition = {
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function EngineeringIdentity() {
+  const reduceMotion = useReducedMotion();
   const [trail, setTrail] = useState<TrailDot[]>([]);
   const [isCursorVisible, setIsCursorVisible] = useState(false);
 
@@ -50,8 +56,12 @@ function EngineeringIdentity() {
   const nextDotId = useRef(0);
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    // Do not create a mouse-style cursor on touch screens.
-    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+    // Do not create a mouse-style cursor on touch screens or when motion is reduced.
+    if (
+      reduceMotion ||
+      (event.pointerType !== "mouse" && event.pointerType !== "pen")
+    )
+      return;
 
     const bounds = event.currentTarget.getBoundingClientRect();
     const point = {
@@ -73,7 +83,7 @@ function EngineeringIdentity() {
       // Add particles only after the pointer has moved a few pixels.
       if (distance >= 4) {
         // Limit particles per event so a sudden pointer jump cannot flood the DOM.
-        const particleCount = Math.min(12, Math.ceil(distance / 8));
+        const particleCount = Math.min(6, Math.ceil(distance / 12));
 
         const newDots = Array.from({ length: particleCount }, (_, index) => {
           const progress = (index + 1) / particleCount;
@@ -89,7 +99,7 @@ function EngineeringIdentity() {
           };
         });
 
-        setTrail((current) => [...current, ...newDots].slice(-48));
+        setTrail((current) => [...current, ...newDots].slice(-28));
       }
     }
 
@@ -119,7 +129,7 @@ function EngineeringIdentity() {
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         onPointerCancel={handlePointerLeave}
-        className="relative flex aspect-auto min-h-[26rem] cursor-none flex-col overflow-hidden rounded-[1.8rem] border border-emerald-900/70 bg-[#0b1510] p-6 text-white shadow-[0_28px_90px_-38px_rgba(16,185,129,0.3)] sm:min-h-[30rem] sm:p-8"
+        className={`relative flex aspect-auto min-h-[26rem] ${reduceMotion ? "cursor-default" : "interactive-cursor"} flex-col overflow-hidden rounded-[1.8rem] border border-emerald-900/70 bg-[#0b1510] p-6 text-white shadow-[0_28px_90px_-38px_rgba(16,185,129,0.3)] sm:min-h-[30rem] sm:p-8`}
       >
         {/* Interactive particle trail. */}
         <div

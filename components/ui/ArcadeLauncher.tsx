@@ -1,14 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
-import BlockBreakerGame from "@/components/ui/BlockBreakerGame";
+const BlockBreakerGame = dynamic(
+  () => import("@/components/ui/BlockBreakerGame"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex min-h-72 items-center justify-center rounded-xl border border-emerald-900/40 bg-[#0d1b12] text-sm text-slate-400">
+        Loading the game…
+      </div>
+    ),
+  },
+);
 
 export default function ArcadeLauncher() {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -20,7 +32,32 @@ export default function ArcadeLauncher() {
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable?.length) {
+        event.preventDefault();
+        closeRef.current?.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -80,6 +117,7 @@ export default function ArcadeLauncher() {
                 duration: reduceMotion ? 0 : 0.24,
                 ease: [0.22, 1, 0.36, 1],
               }}
+              ref={dialogRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby="arcade-dialog-title"

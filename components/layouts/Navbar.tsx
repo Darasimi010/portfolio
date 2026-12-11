@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
@@ -11,13 +11,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-
-const NAV_ITEMS = [
-  { label: "About", href: "/#about", section: "about" },
-  { label: "Projects", href: "/#projects", section: "projects" },
-  { label: "Experience", href: "/#experience", section: "experience" },
-  { label: "Resume", href: "/resume", section: "resume" },
-] as const;
+import { NAV_ITEMS, SITE } from "@/lib/site";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -27,15 +21,34 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-
   const [prevPathname, setPrevPathname] = useState(pathname);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setIsOpen(false);
+    if (pathname !== "/") setActiveSection("");
   }
 
   useEffect(() => {
-    const updateScrollState = () => setScrolled(window.scrollY > 12);
+    if (!isOpen) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [isOpen]);
+
+  useEffect(() => {
+    const updateScrollState = () => {
+      setScrolled(window.scrollY > 12);
+      if (window.scrollY < 180) setActiveSection("");
+    };
     updateScrollState();
     window.addEventListener("scroll", updateScrollState, { passive: true });
     return () => window.removeEventListener("scroll", updateScrollState);
@@ -53,13 +66,21 @@ export default function Navbar() {
 
     if (elements.length === 0) return;
 
+    const visibleSections = new Map<string, number>();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleSections.set(entry.target.id, entry.intersectionRatio);
+          } else {
+            visibleSections.delete(entry.target.id);
+          }
+        });
 
-        if (visible) setActiveSection(visible.target.id);
+        const active = [...visibleSections.entries()].sort(
+          (a, b) => b[1] - a[1],
+        )[0]?.[0];
+        setActiveSection(active ?? "");
       },
       { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.1, 0.25, 0.5] },
     );
@@ -73,7 +94,11 @@ export default function Navbar() {
     return pathname === "/" && activeSection === section;
   };
 
-  const closeMenu = () => setIsOpen(false);
+  const closeMenu = () => {
+    if (!isOpen) return;
+    setIsOpen(false);
+    menuButtonRef.current?.focus();
+  };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -94,7 +119,7 @@ export default function Navbar() {
             <Link
               href="/"
               onClick={closeMenu}
-              aria-label="Oluwadarasimi Omojola — home"
+              aria-label={`${SITE.name} — home`}
               className="group flex min-w-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0d1711]"
             >
               <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-500 text-xs font-black tracking-tight text-white shadow-sm shadow-emerald-900/15 transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105">
@@ -103,13 +128,13 @@ export default function Navbar() {
               </span>
               <span className="flex min-w-0 flex-col">
                 <span className="truncate text-[15px] font-bold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-base">
-                  Oluwadarasimi
+                  {SITE.shortName}
                   <span className="text-emerald-600 dark:text-emerald-400">
                     .
                   </span>
                 </span>
                 <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.19em] text-slate-500 dark:text-slate-400">
-                  Software Engineer
+                  {SITE.role}
                 </span>
               </span>
             </Link>
@@ -122,7 +147,13 @@ export default function Navbar() {
                   <Link
                     key={item.section}
                     href={item.href}
-                    aria-current={active ? "page" : undefined}
+                    aria-current={
+                      active
+                        ? item.section === "resume"
+                          ? "page"
+                          : "location"
+                        : undefined
+                    }
                     className={`relative rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                       active
                         ? "text-emerald-700 dark:text-emerald-300"
@@ -160,13 +191,13 @@ export default function Navbar() {
               </Link>
 
               <button
+                ref={menuButtonRef}
                 type="button"
                 onClick={() => setIsOpen((open) => !open)}
                 aria-label={
                   isOpen ? "Close navigation menu" : "Open navigation menu"
                 }
                 aria-expanded={isOpen}
-                aria-controls="mobile-navigation"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/70 text-slate-700 transition-colors hover:border-emerald-300 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-emerald-700 dark:hover:text-emerald-300 lg:hidden"
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -179,9 +210,9 @@ export default function Navbar() {
                     className="flex"
                   >
                     {isOpen ? (
-                      <X className="h-5 w-5" />
+                      <X className="h-5 w-5" aria-hidden="true" />
                     ) : (
-                      <Menu className="h-5 w-5" />
+                      <Menu className="h-5 w-5" aria-hidden="true" />
                     )}
                   </motion.span>
                 </AnimatePresence>
@@ -221,7 +252,13 @@ export default function Navbar() {
                           <Link
                             href={item.href}
                             onClick={closeMenu}
-                            aria-current={active ? "page" : undefined}
+                            aria-current={
+                              active
+                                ? item.section === "resume"
+                                  ? "page"
+                                  : "location"
+                                : undefined
+                            }
                             className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-sm font-semibold transition-colors ${
                               active
                                 ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
