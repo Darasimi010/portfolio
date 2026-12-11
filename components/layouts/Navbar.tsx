@@ -21,12 +21,14 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
-  useEffect(() => {
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setIsOpen(false);
     if (pathname !== "/") setActiveSection("");
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!isOpen) return;

@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -21,67 +21,92 @@ type ThemeContextValue = {
 };
 
 const STORAGE_KEY = "portfolio-theme";
+const DARK_MEDIA_QUERY = "(prefers-color-scheme: dark)";
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
+
+let inMemoryTheme: Theme | null = null;
+const themeListeners = new Set<() => void>();
 
 function isTheme(value: string | null): value is Theme {
   return value === "light" || value === "dark" || value === "system";
 }
 
+function getThemeSnapshot(): Theme {
+  if (inMemoryTheme) return inMemoryTheme;
+  try {
+    const savedTheme = window.localStorage.getItem(STORAGE_KEY);
+    if (isTheme(savedTheme)) return savedTheme;
+  } catch {
+    // The system preference remains available when storage is blocked.
+  }
+  return "system";
+}
+
+function getServerThemeSnapshot(): Theme {
+  return "system";
+}
+
+function subscribeTheme(onStoreChange: () => void) {
+  themeListeners.add(onStoreChange);
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === STORAGE_KEY) {
+      inMemoryTheme = null;
+      onStoreChange();
+    }
+  };
+
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    themeListeners.delete(onStoreChange);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function getSystemDarkSnapshot(): boolean {
+  return window.matchMedia(DARK_MEDIA_QUERY).matches;
+}
+
+function getServerSystemDarkSnapshot(): boolean {
+  return false;
+}
+
+function subscribeSystemDark(onStoreChange: () => void) {
+  const mediaQuery = window.matchMedia(DARK_MEDIA_QUERY);
+  mediaQuery.addEventListener("change", onStoreChange);
+  return () => mediaQuery.removeEventListener("change", onStoreChange);
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   // Keep the server and first client render identical. A small beforeInteractive
   // script in the root layout applies the saved class before the page paints.
-  const [theme, setThemeState] = useState<Theme>("system");
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("light");
-  const [isHydrated, setIsHydrated] = useState(false);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+  const systemDark = useSyncExternalStore(
+    subscribeSystemDark,
+    getSystemDarkSnapshot,
+    getServerSystemDarkSnapshot,
+  );
+
+  const resolvedTheme: ResolvedTheme =
+    theme === "system" ? (systemDark ? "dark" : "light") : theme;
 
   useEffect(() => {
-    // Match the class already applied by the pre-paint script so the toggle
-    // icon and the page theme agree as soon as hydration completes.
-    setResolvedTheme(
-      document.documentElement.classList.contains("dark") ? "dark" : "light",
-    );
-
-    try {
-      const savedTheme = window.localStorage.getItem(STORAGE_KEY);
-      if (isTheme(savedTheme)) setThemeState(savedTheme);
-    } catch {
-      // The system preference remains available when storage is blocked.
-    }
-    setIsHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isHydrated) return;
-
-    const root = document.documentElement;
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const applyTheme = () => {
-      const nextTheme: ResolvedTheme =
-        theme === "system" ? (mediaQuery.matches ? "dark" : "light") : theme;
-
-      root.classList.toggle("dark", nextTheme === "dark");
-      setResolvedTheme(nextTheme);
-    };
-
-    const handleSystemChange = () => {
-      if (theme === "system") applyTheme();
-    };
-
-    applyTheme();
-    mediaQuery.addEventListener("change", handleSystemChange);
-
-    return () => mediaQuery.removeEventListener("change", handleSystemChange);
-  }, [theme, isHydrated]);
+    document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
+  }, [resolvedTheme]);
 
   const setTheme = useCallback((nextTheme: Theme) => {
-    setThemeState(nextTheme);
+    inMemoryTheme = nextTheme;
     try {
       window.localStorage.setItem(STORAGE_KEY, nextTheme);
     } catch {
       // The selected theme still applies for the current session.
     }
+    themeListeners.forEach((listener) => listener());
   }, []);
 
   const toggleTheme = useCallback(() => {
