@@ -4,33 +4,18 @@ import Link from "next/link";
 import { MotionConfig, motion } from "motion/react";
 import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/Icons";
-import ArcadeLauncher from "../ui/ArcadeLauncher";
-
-const NAVIGATION = [
-  { label: "About", href: "/#about" },
-  { label: "Selected work", href: "/#projects" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Resume", href: "/resume" },
-];
-
-const SOCIALS = [
-  {
-    label: "GitHub",
-    href: "https://github.com/Darasimi010",
-    Icon: Github,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/darasimi-omojola",
-    Icon: Linkedin,
-  },
-];
+import ArcadeLauncher from "@/components/ui/ArcadeLauncher";
+import { NAV_ITEMS, SITE, SOCIAL_LINKS } from "@/lib/site";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches
+      ? "auto"
+      : "smooth";
+    window.scrollTo({ top: 0, behavior });
   };
 
   return (
@@ -69,7 +54,7 @@ export default function Footer() {
                   OO
                 </span>
                 <span className="text-base font-semibold tracking-tight text-slate-950 dark:text-white">
-                  Oluwadarasimi Omojola
+                  {SITE.name}
                 </span>
               </Link>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -77,30 +62,33 @@ export default function Footer() {
                 application behaviour, and the systems that make products work.
               </p>
               <div className="mt-5 flex items-center gap-2.5">
-                {SOCIALS.map(({ label, href, Icon }) => (
-                  <motion.a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${label} profile`}
-                    whileHover={{ y: -3 }}
-                    whileTap={{ scale: 0.96 }}
-                    transition={{ duration: 0.18 }}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-xs transition-colors hover:border-emerald-300 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-emerald-800 dark:hover:text-emerald-300"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </motion.a>
-                ))}
+                {SOCIAL_LINKS.map(({ label, href }) => {
+                  const Icon = label === "GitHub" ? Github : Linkedin;
+                  return (
+                    <motion.a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${label} profile (opens in a new tab)`}
+                      whileHover={{ y: -3 }}
+                      whileTap={{ scale: 0.96 }}
+                      transition={{ duration: 0.18 }}
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-xs transition-colors hover:border-emerald-300 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-emerald-800 dark:hover:text-emerald-300"
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </motion.a>
+                  );
+                })}
                 <motion.a
-                  href="mailto:omojoladarasimi9@gmail.com"
+                  href={`mailto:${SITE.email}`}
                   aria-label="Send an email"
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.96 }}
                   transition={{ duration: 0.18 }}
                   className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-xs transition-colors hover:border-emerald-300 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-emerald-800 dark:hover:text-emerald-300"
                 >
-                  <Mail className="h-4 w-4" />
+                  <Mail className="h-4 w-4" aria-hidden="true" />
                 </motion.a>
               </div>
             </motion.div>
@@ -121,7 +109,7 @@ export default function Footer() {
                 Explore
               </h3>
               <ul className="space-y-3">
-                {NAVIGATION.map((item) => (
+                {NAV_ITEMS.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
@@ -150,15 +138,15 @@ export default function Footer() {
                 Say hello
               </h3>
               <a
-                href="mailto:omojoladarasimi9@gmail.com"
+                href={`mailto:${SITE.email}`}
                 className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-slate-300 dark:hover:text-emerald-300"
               >
-                omojoladarasimi9@gmail.com
+                {SITE.email}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <p className="max-w-xs text-xs leading-relaxed text-slate-500 dark:text-slate-500">
-                Open to frontend engineering opportunities and interesting
-                collaborations.
+                Open to software engineering opportunities, thoughtful products,
+                and interesting collaborations.
               </p>
             </motion.div>
           </motion.div>
@@ -166,8 +154,7 @@ export default function Footer() {
           {/* Bottom bar */}
           <div className="flex flex-col gap-4 pt-6 text-xs text-slate-500 dark:text-slate-500 sm:flex-row sm:items-center sm:justify-between">
             <p>
-              © {new Date().getFullYear()} Oluwadarasimi Omojola. Built with
-              care.
+              © {new Date().getFullYear()} {SITE.name}. Built with care.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <ArcadeLauncher />
