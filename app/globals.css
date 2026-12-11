@@ -23,7 +23,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 7rem;
 }
 
 body {
@@ -46,7 +45,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 1rem;
 }
 
 ::selection {
