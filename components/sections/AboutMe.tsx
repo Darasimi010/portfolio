@@ -1,8 +1,9 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
 import { ArrowUpRight, Braces, Database, Layers3, Server } from "lucide-react";
+import Reveal from "@/components/ui/Reveal";
+import SectionEyebrow from "@/components/ui/SectionEyebrow";
 
 type Principle = {
   number: string;
@@ -52,43 +53,6 @@ const principles: Principle[] = [
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-function Reveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.55,
-        delay: reduceMotion ? 0 : delay,
-        ease,
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function SectionEyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="mb-3 flex items-center gap-2 text-[10px] font-bold tracking-[0.22em] text-emerald-700 dark:text-emerald-400">
-      <span aria-hidden="true" className="h-px w-7 bg-emerald-500" />
-      {children}
-    </p>
-  );
-}
 
 function PrincipleCard({
   principle,
@@ -149,7 +113,6 @@ export default function AboutMe() {
       aria-labelledby="about-heading"
       className="relative isolate overflow-hidden border-t border-slate-200/80 bg-slate-50/50 py-24 dark:border-slate-800/80 dark:bg-[#090d16]/50"
     >
-      {/* Quiet ambient colour, shared with the rest of the portfolio. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-48 top-0 -z-10 h-[34rem] w-[34rem] rounded-full bg-emerald-400/[0.07] blur-3xl dark:bg-emerald-400/[0.045]"
@@ -168,7 +131,7 @@ export default function AboutMe() {
             className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-slate-950 dark:text-white sm:text-5xl lg:text-[3.8rem]"
           >
             I care about the interface and{" "}
-            <span className="text-zinc-400 dark:text-zinc-500">
+            <span className="text-slate-400 dark:text-slate-500">
               what makes it work.
             </span>
           </h2>
