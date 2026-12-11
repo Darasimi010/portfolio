@@ -4,6 +4,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Check, Globe2 } from "lucide-react";
 import { Github } from "../ui/Icons";
 import Image from "next/image";
+import Reveal from "@/components/ui/Reveal";
+import SectionEyebrow from "@/components/ui/SectionEyebrow";
 
 const primaryProjects = [
   {
@@ -49,6 +51,8 @@ const primaryProjects = [
     repoUrl: "https://github.com/Darasimi010/northstar-crm",
   },
 ];
+
+const [marketDashProject, northstarProject] = primaryProjects;
 
 const collaborativeProjects = [
   {
@@ -107,9 +111,11 @@ const otherProjects = [
 ];
 
 function ProjectLinks({
+  projectName,
   liveUrl,
   repoUrl,
 }: {
+  projectName: string;
   liveUrl: string;
   repoUrl: string;
 }) {
@@ -118,8 +124,9 @@ function ProjectLinks({
       <a
         href={liveUrl}
         target="_blank"
-        rel="noreferrer"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-current transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4"
+        rel="noopener noreferrer"
+        aria-label={`Open ${projectName} live project in a new tab`}
+        className="inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-current transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4"
       >
         <Globe2 className="h-4 w-4" aria-hidden="true" />
         Live project
@@ -129,8 +136,9 @@ function ProjectLinks({
         <a
           href={repoUrl}
           target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-current/65 transition-colors hover:text-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4"
+          rel="noopener noreferrer"
+          aria-label={`Open ${projectName} source code in a new tab`}
+          className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-current/65 transition-colors hover:text-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4"
         >
           <Github className="h-4 w-4" aria-hidden="true" />
           Source code
@@ -181,9 +189,11 @@ function MarketDashPreview() {
 
       <Image
         src="/projects/MarketDash.png"
-        alt="Image of Marketdash homepage"
+        alt="Image of MarketDash homepage"
         width={1280}
         height={969}
+        sizes="(min-width: 1024px) 52vw, 100vw"
+        className="h-auto w-full rounded-xl"
       />
       <div className="mt-3 flex items-center justify-between px-1 text-[9px] text-white/35">
         <span>Watchlist · Quotes · News</span>
@@ -197,27 +207,25 @@ function NorthstarCRMPreview() {
   return (
     <div
       aria-hidden="true"
-      className="rounded-2xl border border-zinc-200 bg-white p-3 shadow-xl shadow-zinc-900/[0.06] dark:border-zinc-700 dark:bg-zinc-900 sm:p-4"
+      className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xl shadow-slate-900/[0.06] dark:border-slate-700 dark:bg-slate-900 sm:p-4"
     >
-      <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
-        <div>
-          <p className="text-xs font-bold tracking-wide text-zinc-800 dark:text-zinc-100">
-            NORTHSTAR CRM OVERVIEW
-          </p>
-        </div>
-        <span className="rounded-lg border border-zinc-200 px-2 py-1 dark:border-zinc-700">
-          <p className="mt-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-            CRM
-          </p>
+      <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+        <p className="text-xs font-bold tracking-wide text-slate-800 dark:text-slate-100">
+          NORTHSTAR CRM OVERVIEW
+        </p>
+        <span className="rounded-lg border border-slate-200 px-2 py-1 text-[10px] font-semibold text-slate-500 dark:border-slate-700 dark:text-slate-400">
+          DEMO
         </span>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-zinc-100 dark:border-zinc-800">
+      <div className="overflow-hidden rounded-lg border border-slate-100 dark:border-slate-800">
         <Image
           src="/projects/northstar-crm-landing-page.png"
-          alt="Image of northstar CRM Landing page"
+          alt="Image of Northstar CRM Landing page"
           width={1280}
           height={969}
+          sizes="(min-width: 1024px) 52vw, 100vw"
+          className="h-auto w-full"
         />
       </div>
     </div>
@@ -231,34 +239,26 @@ export default function FeaturedWork() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative overflow-hidden border-t border-zinc-200/80 py-24 dark:border-zinc-800"
+      className="relative overflow-hidden border-t border-slate-200/80 py-24 dark:border-slate-800"
     >
       <div className="pointer-events-none absolute -top-40 right-[-10rem] h-[28rem] w-[28rem] rounded-full bg-emerald-400/[0.07] blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 max-w-2xl sm:mb-16"
-        >
-          <p className="mb-4 flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
-            <span className="h-px w-7 bg-emerald-500" /> SELECTED WORK
-          </p>
+        <Reveal className="mb-12 max-w-2xl sm:mb-16" amount={0.4} distance={16}>
+          <SectionEyebrow>SELECTED WORK</SectionEyebrow>
           <h2
             id="projects-heading"
-            className="text-4xl font-semibold tracking-[-0.045em] text-zinc-950 dark:text-white sm:text-5xl"
+            className="text-4xl font-semibold tracking-[-0.045em] text-slate-950 dark:text-white sm:text-5xl"
           >
             Building things that{" "}
-            <span className="text-zinc-400 dark:text-zinc-500">work.</span>
+            <span className="text-slate-400 dark:text-slate-500">work.</span>
           </h2>
-          <p className="mt-5 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-400">
             A selection of projects where I have worked through data,
             application state, API integration and the details that make
             interfaces dependable.
           </p>
-        </motion.div>
+        </Reveal>
 
         <div className="space-y-6">
           <motion.article
@@ -266,33 +266,33 @@ export default function FeaturedWork() {
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.16 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative isolate overflow-hidden rounded-[1.75rem] bg-[#0d1711] text-white shadow-xl shadow-zinc-900/[0.08]"
+            className="relative isolate overflow-hidden rounded-[1.75rem] bg-[#0d1711] text-white shadow-xl shadow-slate-900/[0.08]"
           >
             <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-emerald-300/[0.12] via-transparent to-transparent" />
             <div className="grid items-center gap-10 p-6 sm:p-9 lg:grid-cols-[.88fr_1.12fr] lg:gap-12 lg:p-12">
               <div>
                 <p className="mb-6 flex items-center gap-2 text-[10px] font-bold tracking-[0.18em] text-emerald-300">
-                  <span>{primaryProjects[0].number}</span>
+                  <span>{marketDashProject.number}</span>
                   <span className="h-px w-5 bg-emerald-300/50" />
-                  {primaryProjects[0].eyebrow}
+                  {marketDashProject.eyebrow}
                 </p>
                 <h3 className="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-                  {primaryProjects[0].title}
+                  {marketDashProject.title}
                 </h3>
                 <p className="mt-4 max-w-lg text-sm leading-6 text-white/70 sm:text-base sm:leading-7">
-                  {primaryProjects[0].description}
+                  {marketDashProject.description}
                 </p>
                 <div className="mt-6 border-l border-emerald-300/50 pl-4">
                   <p className="text-[10px] font-bold tracking-[0.16em] text-emerald-300">
                     MY CONTRIBUTION
                   </p>
                   <p className="mt-2 text-sm leading-6 text-white/85">
-                    {primaryProjects[0].contribution}
+                    {marketDashProject.contribution}
                   </p>
                 </div>
 
                 <ul className="mt-6 space-y-2.5">
-                  {primaryProjects[0].highlights.map((highlight) => (
+                  {marketDashProject.highlights.map((highlight) => (
                     <li
                       key={highlight}
                       className="flex items-start gap-2.5 text-sm text-white/75"
@@ -307,7 +307,7 @@ export default function FeaturedWork() {
                 </ul>
 
                 <div className="mt-7 flex flex-wrap gap-2">
-                  {primaryProjects[0].stack.map((tech) => (
+                  {marketDashProject.stack.map((tech) => (
                     <span
                       key={tech}
                       className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[11px] font-medium text-white/70"
@@ -318,12 +318,13 @@ export default function FeaturedWork() {
                 </div>
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-white">
                   <ProjectLinks
-                    liveUrl={primaryProjects[0].liveUrl}
-                    repoUrl={primaryProjects[0].repoUrl}
+                    projectName={marketDashProject.title}
+                    liveUrl={marketDashProject.liveUrl}
+                    repoUrl={marketDashProject.repoUrl}
                   />
                 </div>
                 <p className="mt-6 max-w-lg text-[11px] leading-5 text-white/40">
-                  {primaryProjects[0].note}
+                  {marketDashProject.note}
                 </p>
               </div>
 
@@ -343,36 +344,36 @@ export default function FeaturedWork() {
               delay: 0.06,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="grid overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 lg:grid-cols-[1fr_.9fr]"
+            className="grid overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:grid-cols-[1fr_.9fr]"
           >
             <div className="p-6 sm:p-9 lg:p-10">
-              <p className="mb-5 flex items-center gap-2 text-[10px] font-bold tracking-[0.18em] text-sky-700 dark:text-sky-400">
-                <span>{primaryProjects[1].number}</span>
-                <span className="h-px w-5 bg-sky-500/50" />
-                {primaryProjects[1].eyebrow}
+              <p className="mb-5 flex items-center gap-2 text-[10px] font-bold tracking-[0.18em] text-emerald-700 dark:text-emerald-400">
+                <span>{northstarProject.number}</span>
+                <span className="h-px w-5 bg-emerald-500/50" />
+                {northstarProject.eyebrow}
               </p>
-              <h3 className="text-3xl font-semibold tracking-[-0.04em] text-zinc-950 dark:text-white">
-                {primaryProjects[1].title}
+              <h3 className="text-3xl font-semibold tracking-[-0.04em] text-slate-950 dark:text-white">
+                {northstarProject.title}
               </h3>
-              <p className="mt-4 max-w-xl text-sm leading-6 text-zinc-600 dark:text-zinc-400 sm:text-base sm:leading-7">
-                {primaryProjects[1].description}
+              <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600 dark:text-slate-400 sm:text-base sm:leading-7">
+                {northstarProject.description}
               </p>
               <div className="mt-6">
-                <p className="text-[10px] font-bold tracking-[0.16em] text-sky-700 dark:text-sky-400">
+                <p className="text-[10px] font-bold tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
                   MY CONTRIBUTION
                 </p>
-                <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-700 dark:text-zinc-300">
-                  {primaryProjects[1].contribution}
+                <p className="mt-2 max-w-xl text-sm leading-6 text-slate-700 dark:text-slate-300">
+                  {northstarProject.contribution}
                 </p>
               </div>
               <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                {primaryProjects[1].highlights.map((highlight) => (
+                {northstarProject.highlights.map((highlight) => (
                   <li
                     key={highlight}
-                    className="flex items-start gap-2 text-sm leading-5 text-zinc-600 dark:text-zinc-400"
+                    className="flex items-start gap-2 text-sm leading-5 text-slate-600 dark:text-slate-400"
                   >
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
                       aria-hidden="true"
                     />
                     {highlight}
@@ -380,26 +381,27 @@ export default function FeaturedWork() {
                 ))}
               </ul>
               <div className="mt-6 flex flex-wrap gap-2">
-                {primaryProjects[1].stack.map((tech) => (
+                {northstarProject.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full bg-zinc-100 px-3 py-1.5 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                    className="rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
-              <div className="mt-7 text-zinc-900 dark:text-white">
+              <div className="mt-7 text-slate-900 dark:text-white">
                 <ProjectLinks
-                  liveUrl={primaryProjects[1].liveUrl}
-                  repoUrl={primaryProjects[1].repoUrl}
+                  projectName={northstarProject.title}
+                  liveUrl={northstarProject.liveUrl}
+                  repoUrl={northstarProject.repoUrl}
                 />
               </div>
-              <p className="mt-5 max-w-xl text-[11px] leading-5 text-zinc-400 dark:text-zinc-500">
-                {primaryProjects[1].note}
+              <p className="mt-5 max-w-xl text-[11px] leading-5 text-slate-400 dark:text-slate-500">
+                {northstarProject.note}
               </p>
             </div>
-            <div className="flex items-center bg-zinc-50 p-5 dark:bg-zinc-950/50 sm:p-8 lg:p-10">
+            <div className="flex items-center bg-slate-50 p-5 dark:bg-slate-950/50 sm:p-8 lg:p-10">
               <NorthstarCRMPreview />
             </div>
           </motion.article>
@@ -415,7 +417,7 @@ export default function FeaturedWork() {
                 delay: 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="rounded-[1.75rem] border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-9 lg:p-10"
+              className="rounded-[1.75rem] border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-9 lg:p-10"
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="flex items-center gap-2 text-[10px] font-bold tracking-[0.18em] text-emerald-700 dark:text-emerald-400">
@@ -423,16 +425,16 @@ export default function FeaturedWork() {
                   <span className="h-px w-5 bg-emerald-500/50" />
                   {project.eyebrow}
                 </p>
-                <span className="inline-flex w-fit items-center rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-400">
+                <span className="inline-flex w-fit items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
                   {project.role} · {project.dates}
                 </span>
               </div>
 
-              <h3 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-zinc-950 dark:text-white">
+              <h3 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-slate-950 dark:text-white">
                 {project.title}
               </h3>
 
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400 sm:text-base sm:leading-7">
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400 sm:text-base sm:leading-7">
                 {project.description}
               </p>
 
@@ -440,7 +442,7 @@ export default function FeaturedWork() {
                 <p className="text-[10px] font-bold tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
                   MY CONTRIBUTION
                 </p>
-                <p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-700 dark:text-zinc-300">
+                <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-700 dark:text-slate-300">
                   {project.contribution}
                 </p>
               </div>
@@ -449,7 +451,7 @@ export default function FeaturedWork() {
                 {project.highlights.map((highlight) => (
                   <li
                     key={highlight}
-                    className="flex items-start gap-2.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400"
+                    className="flex items-start gap-2.5 text-sm leading-6 text-slate-600 dark:text-slate-400"
                   >
                     <Check
                       className="mt-1 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400"
@@ -464,18 +466,22 @@ export default function FeaturedWork() {
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full bg-zinc-100 px-3 py-1.5 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                    className="rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-7 text-zinc-900 dark:text-white">
-                <ProjectLinks liveUrl={project.liveUrl} repoUrl="" />
+              <div className="mt-7 text-slate-900 dark:text-white">
+                <ProjectLinks
+                  projectName={project.title}
+                  liveUrl={project.liveUrl}
+                  repoUrl=""
+                />
               </div>
 
-              <p className="mt-5 max-w-xl text-[11px] leading-5 text-zinc-400 dark:text-zinc-500">
+              <p className="mt-5 max-w-xl text-[11px] leading-5 text-slate-400 dark:text-slate-500">
                 {project.note}
               </p>
             </motion.article>
@@ -483,16 +489,16 @@ export default function FeaturedWork() {
         </div>
 
         <div className="mt-16 sm:mt-20">
-          <div className="mb-6 flex items-end justify-between gap-4 border-b border-zinc-200 pb-4 dark:border-zinc-800">
+          <div className="mb-6 flex items-end justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
             <div>
-              <p className="text-[10px] font-bold tracking-[0.18em] text-zinc-400">
+              <p className="text-[10px] font-bold tracking-[0.18em] text-slate-400">
                 ALSO BUILT
               </p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+              <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 More projects
               </h3>
             </div>
-            <span className="pb-1 text-xs text-zinc-400">04—06</span>
+            <span className="pb-1 text-xs text-slate-400">04—06</span>
           </div>
 
           <div className="grid gap-3 md:grid-cols-3">
@@ -507,39 +513,41 @@ export default function FeaturedWork() {
                   delay: index * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex h-full flex-col rounded-2xl border border-zinc-200/90 bg-white p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 sm:p-6"
+                className="group flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-5 transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 sm:p-6"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold tabular-nums text-zinc-400">
+                  <span className="text-xs font-semibold tabular-nums text-slate-400">
                     {project.number}
                   </span>
                 </div>
                 <p className="mt-7 text-[9px] font-bold tracking-[0.15em] text-emerald-700 dark:text-emerald-400">
                   {project.type}
                 </p>
-                <h4 className="mt-2 text-lg font-semibold tracking-tight text-zinc-900 dark:text-white">
+                <h4 className="mt-2 text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
                   {project.title}
                 </h4>
-                <p className="mt-3 flex-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                <p className="mt-3 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-400">
                   {project.description}
                 </p>
-                <p className="mt-5 border-t border-zinc-100 pt-4 text-[11px] leading-5 text-zinc-400 dark:border-zinc-800 dark:text-zinc-500">
+                <p className="mt-5 border-t border-slate-100 pt-4 text-[11px] leading-5 text-slate-400 dark:border-slate-800 dark:text-slate-500">
                   {project.stack}
                 </p>
-                <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
                   <a
                     href={project.liveUrl}
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-emerald-700 dark:hover:text-emerald-400"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.title} live project in a new tab`}
+                    className="inline-flex items-center gap-1 rounded-sm hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:hover:text-emerald-400"
                   >
                     Live <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                   </a>
                   <a
                     href={project.repoUrl}
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-emerald-700 dark:hover:text-emerald-400"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.title} source code in a new tab`}
+                    className="inline-flex items-center gap-1 rounded-sm hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:hover:text-emerald-400"
                   >
                     Code <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                   </a>
