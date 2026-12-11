@@ -297,7 +297,7 @@ export default function AboutMe() {
         </div>
 
         {/* Closing thought */}
-        <Reveal className="mt-6" delay={0.08}>
+        {/* <Reveal className="mt-6" delay={0.08}>
           <div className="flex flex-col gap-4 rounded-[1.5rem] border border-slate-200/90 bg-white/75 p-6 dark:border-slate-800 dark:bg-slate-900/60 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div className="max-w-2xl">
               <p className="text-[10px] font-bold tracking-[0.18em] text-emerald-700 dark:text-emerald-400">
@@ -316,7 +316,7 @@ export default function AboutMe() {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
-        </Reveal>
+        </Reveal> */}
       </div>
     </section>
   );
