@@ -1,28 +1,31 @@
 "use client";
 
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
-import { Sun, Moon } from "lucide-react";
 
 export function ThemeToggle({ showLabel = false }: { showLabel?: boolean }) {
   const { resolvedTheme, toggleTheme } = useTheme();
+  const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      aria-label="Toggle light and dark theme"
-      className="relative flex items-center justify-center p-2 rounded-xl bg-slate-200/70 hover:bg-slate-300/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-800 dark:text-slate-100 transition-all duration-200 shadow-xs hover:scale-105 active:scale-95 border border-slate-300/60 dark:border-slate-700/60 cursor-pointer"
-      title={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
+      aria-label={`Switch to ${nextTheme} mode`}
+      aria-pressed={resolvedTheme === "dark"}
+      className="relative inline-flex items-center justify-center rounded-xl border border-slate-200/80 bg-slate-100/80 p-2 text-slate-700 shadow-xs transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300"
+      title={`Switch to ${nextTheme} mode`}
     >
-      <div className="relative w-5 h-5 flex items-center justify-center">
+      <span className="relative flex h-5 w-5 items-center justify-center">
         {resolvedTheme === "dark" ? (
-          <Moon className="w-4 h-4 text-indigo-300 transition-transform duration-300 rotate-0 scale-100" />
+          <Moon className="h-4 w-4 text-indigo-300" aria-hidden="true" />
         ) : (
-          <Sun className="w-4 h-4 text-amber-500 transition-transform duration-300 rotate-0 scale-100" />
+          <Sun className="h-4 w-4 text-amber-500" aria-hidden="true" />
         )}
-      </div>
+      </span>
       {showLabel && (
         <span className="ml-2 text-xs font-medium">
-          {resolvedTheme === "dark" ? "Dark Mode" : "Light Mode"}
+          {resolvedTheme === "dark" ? "Dark mode" : "Light mode"}
         </span>
       )}
     </button>

@@ -1,82 +1,100 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 type Theme = "light" | "dark" | "system";
+type ResolvedTheme = "light" | "dark";
 
-interface ThemeContextType {
+type ThemeContextValue = {
   theme: Theme;
-  resolvedTheme: "light" | "dark";
+  resolvedTheme: ResolvedTheme;
   setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
+};
+
+const STORAGE_KEY = "portfolio-theme";
+
+const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
+
+function isTheme(value: string | null): value is Theme {
+  return value === "light" || value === "dark" || value === "system";
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("portfolio-theme") as Theme | null;
-      if (
-        saved &&
-        (saved === "light" || saved === "dark" || saved === "system")
-      ) {
-        return saved;
-      }
-    }
-    return "system";
-  });
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  // Keep the server and first client render identical. A small beforeInteractive
+  // script in the root layout applies the saved class before the page paints.
+  const [theme, setThemeState] = useState<Theme>("system");
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("light");
+  const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
+    // Match the class already applied by the pre-paint script so the toggle
+    // icon and the page theme agree as soon as hydration completes.
+    setResolvedTheme(
+      document.documentElement.classList.contains("dark") ? "dark" : "light",
+    );
+
+    try {
+      const savedTheme = window.localStorage.getItem(STORAGE_KEY);
+      if (isTheme(savedTheme)) setThemeState(savedTheme);
+    } catch {
+      // The system preference remains available when storage is blocked.
+    }
+    setIsHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+
     const root = document.documentElement;
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
     const applyTheme = () => {
-      let isDark = false;
-      if (theme === "system") {
-        isDark = mediaQuery.matches;
-      } else {
-        isDark = theme === "dark";
-      }
+      const nextTheme: ResolvedTheme =
+        theme === "system" ? (mediaQuery.matches ? "dark" : "light") : theme;
 
-      if (isDark) {
-        root.classList.add("dark");
-        setResolvedTheme("dark");
-      } else {
-        root.classList.remove("dark");
-        setResolvedTheme("light");
-      }
+      root.classList.toggle("dark", nextTheme === "dark");
+      setResolvedTheme(nextTheme);
+    };
+
+    const handleSystemChange = () => {
+      if (theme === "system") applyTheme();
     };
 
     applyTheme();
+    mediaQuery.addEventListener("change", handleSystemChange);
 
-    const listener = () => {
-      if (theme === "system") {
-        applyTheme();
-      }
-    };
+    return () => mediaQuery.removeEventListener("change", handleSystemChange);
+  }, [theme, isHydrated]);
 
-    mediaQuery.addEventListener("change", listener);
-    return () => mediaQuery.removeEventListener("change", listener);
-  }, [theme]);
+  const setTheme = useCallback((nextTheme: Theme) => {
+    setThemeState(nextTheme);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, nextTheme);
+    } catch {
+      // The selected theme still applies for the current session.
+    }
+  }, []);
 
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    localStorage.setItem("portfolio-theme", newTheme);
-  };
+  const toggleTheme = useCallback(() => {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  }, [resolvedTheme, setTheme]);
 
-  const toggleTheme = () => {
-    const next = resolvedTheme === "dark" ? "light" : "dark";
-    setTheme(next);
-  };
+  const value = useMemo(
+    () => ({ theme, resolvedTheme, setTheme, toggleTheme }),
+    [theme, resolvedTheme, setTheme, toggleTheme],
+  );
 
   return (
-    <ThemeContext.Provider
-      value={{ theme, resolvedTheme, setTheme, toggleTheme }}
-    >
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }
 
